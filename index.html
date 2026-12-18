@@ -3,177 +3,530 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALYNOH | Fashion Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALYNOH | Direction</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f6f3;color:#171717;font-family:Arial,sans-serif}
-header{background:#171717;color:white;padding:25px;text-align:center}
+body{margin:0;background:#f5f4f1;color:#242321;font-family:Arial,sans-serif}
+header{background:#171717;color:white;padding:23px;text-align:center}
 header h1{letter-spacing:9px;font-size:30px;margin:0}
-header p{font-size:10px;letter-spacing:3px}
-nav{display:flex;overflow:auto;background:white;position:sticky;top:0;padding:12px;gap:8px}
-nav button{border:0;background:#eee;padding:12px;border-radius:20px;white-space:nowrap}
-nav button.active{background:#171717;color:white}
-main{padding:18px;max-width:1100px;margin:auto}
+header p{font-size:10px;letter-spacing:4px;color:#bbb}
+nav{display:flex;overflow-x:auto;background:white;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:5}
+nav button{padding:16px;border:0;background:white;white-space:nowrap;cursor:pointer}
+nav button.active{border-bottom:3px solid black;font-weight:bold}
+main{max-width:1250px;margin:auto;padding:20px}
 section{display:none}
 section.active{display:block}
-h2{font-size:24px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:white;border-radius:12px;overflow:hidden;padding-bottom:12px}
-.photo{height:170px;background:linear-gradient(135deg,#ded6ca,#a99b8c);display:grid;place-items:center;font-size:55px}
-.card h3,.card p{margin:10px}
-.price{font-weight:bold}
+h2{font-size:24px;font-weight:500}
+h3{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px}
+.card{background:white;border:1px solid #eae8e3;border-radius:5px;padding:17px;margin-bottom:12px}
+.metric{font-size:27px;font-weight:bold;margin-top:12px}
+.muted{color:#888;font-size:12px}
 button{cursor:pointer}
-.action{background:#171717;color:white;border:0;border-radius:8px;padding:12px}
-.panel{background:white;border-radius:12px;padding:15px;margin:12px 0}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:7px 0}
-.stat{background:white;padding:15px;border-radius:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.small{color:#777;font-size:12px}
+.action{background:#171717;color:white;border:0;padding:11px 15px;margin:4px 2px;border-radius:3px}
+.light{background:#eee;border:0;padding:10px;margin:3px;border-radius:3px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;background:white;margin:6px 0 13px;border-radius:3px;font:inherit}
+label{font-size:12px;font-weight:bold}
+.product{background:white;border:1px solid #eee}
+.product img{width:100%;height:160px;object-fit:cover;background:#eae8e3}
+.product-info{padding:12px}
+.product-info strong{font-size:14px}
+.tag{font-size:10px;background:#eee;padding:5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;background:white;font-size:12px}
+td,th{padding:12px;text-align:left;border-bottom:1px solid #eee}
+.table-wrap{overflow-x:auto}
+.badge{background:#eee;padding:5px 8px;font-size:11px}
+.hero{background:#202020;color:white;padding:35px 22px;margin-bottom:20px}
+.hero h2{font-size:32px;letter-spacing:3px}
+.empty{text-align:center;background:white;padding:25px;color:#888}
+small{color:#888}
 </style>
 </head>
 <body>
+
 <header>
 <h1>ALYNOH</h1>
 <p>FASHION • STYLE • COLLECTION</p>
 </header>
-<nav>
-<button class="active" onclick="openTab('home',this)">Accueil</button>
-<button onclick="openTab('shop',this)">Boutique</button>
-<button onclick="openTab('orders',this)">Commandes</button>
-<button onclick="openTab('sav',this)">SAV</button>
-<button onclick="openTab('team',this)">Équipe</button>
-<button onclick="openTab('finance',this)">Finances</button>
+
+<nav id="navigation">
+<button class="active" onclick="ouvrir('accueil',this)">Accueil</button>
+<button onclick="ouvrir('boutique',this)">Boutique</button>
+<button onclick="ouvrir('commandes',this)">Commandes</button>
+<button onclick="ouvrir('sav',this)">SAV</button>
+<button onclick="ouvrir('rh',this)">Équipe / RH</button>
+<button onclick="ouvrir('marketing',this)">Marketing</button>
+<button onclick="ouvrir('stocks',this)">Stocks</button>
+<button onclick="ouvrir('finances',this)">Finances</button>
+<button onclick="ouvrir('parametres',this)">Paramètres</button>
 </nav>
+
 <main>
-<section id="home" class="active">
-<h2>Bienvenue chez ALYNOH.</h2>
-<p class="small">Tableau de direction de ta boutique.</p>
-<div class="stats">
-<div class="stat">Commandes<strong><h2 id="totalOrders">3248</h2></strong></div>
-<div class="stat">Chiffre d'affaires<strong><h2>128 460 €</h2></strong></div>
-<div class="stat">Produits<strong><h2 id="totalProducts">12</h2></strong></div>
-<div class="stat">Employés<strong><h2 id="totalTeam">5</h2></strong></div>
+
+<section id="accueil" class="active">
+<div class="hero">
+<p>ESPACE DIRECTION</p>
+<h2>ALYNOH COLLECTION</h2>
+<p>Bienvenue dans votre entreprise.</p>
 </div>
-<div class="panel">
-<h3>Actualités de la boutique</h3>
-<p>Nouvelle collection disponible.</p>
-<p>Prochain live TikTok : 22 décembre.</p>
-<p>Partenariats créateurs en cours.</p>
+<div class="grid">
+<div class="card">Chiffre d'affaires<div class="metric" id="mCA">0 €</div></div>
+<div class="card">Commandes<div class="metric" id="mCmd">0</div></div>
+<div class="card">Références<div class="metric" id="mProd">0</div></div>
+<div class="card">Employés<div class="metric" id="mRH">0</div></div>
+<div class="card">Clients<div class="metric" id="mClients">0</div></div>
+<div class="card">Trésorerie<div class="metric" id="mTresorerie">0 €</div></div>
 </div>
+<h3>Activité récente</h3>
+<div class="card" id="activite">Bienvenue chez ALYNOH.</div>
+<h3>Accès rapide</h3>
+<button class="action" onclick="ouvrir('boutique')">Catalogue</button>
+<button class="action" onclick="ouvrir('commandes')">Commandes</button>
+<button class="action" onclick="ouvrir('rh')">Recrutement</button>
 </section>
-<section id="shop">
-<h2>Notre collection</h2>
-<div class="cards" id="products"></div>
-</section>
-<section id="orders">
-<h2>Commandes clients</h2>
-<div class="panel">
-<input id="customer" placeholder="Nom du client">
-<input id="article" placeholder="Articles commandés">
-<button class="action" onclick="addOrder()">Créer une commande</button>
+
+<section id="boutique">
+<h2>ALYNOH — Boutique</h2>
+<p class="muted">Collection moderne • Inspiration Zara, Mango et Bershka</p>
+<div class="card">
+<h3>Ajouter une référence</h3>
+<label>Nom</label><input id="pNom" placeholder="Ex : Robe LUNA">
+<label>Catégorie</label>
+<select id="pCat">
+<option>Robes</option><option>Hauts</option><option>Pantalons</option>
+<option>Jeans</option><option>Vestes</option><option>Manteaux</option>
+<option>Jupes</option><option>Maille</option><option>Accessoires</option>
+<option>Chaussures</option><option>Homme</option>
+</select>
+<label>Prix de vente (€)</label><input id="pPrix" type="number" min="0">
+<label>Stock</label><input id="pStock" type="number" min="0">
+<button class="action" onclick="ajouterProduit()">Ajouter au catalogue</button>
 </div>
-<div id="orderList"></div>
+<div class="row">
+<h3>Catalogue ALYNOH</h3>
+<select id="filtre" style="width:auto" onchange="afficherProduits()">
+<option value="">Toutes les catégories</option>
+<option>Robes</option><option>Hauts</option><option>Pantalons</option>
+<option>Jeans</option><option>Vestes</option><option>Manteaux</option>
+<option>Jupes</option><option>Maille</option><option>Accessoires</option>
+<option>Chaussures</option><option>Homme</option>
+</select>
+</div>
+<input id="recherche" placeholder="Rechercher un article..." oninput="afficherProduits()">
+<div class="grid" id="catalogue"></div>
 </section>
+
+<section id="commandes">
+<h2>Gestion des commandes</h2>
+<div class="card">
+<h3>Nouvelle commande</h3>
+<label>Client</label><input id="cClient" placeholder="Nom du client">
+<label>Produit</label><select id="cProduit"></select>
+<label>Taille</label>
+<select id="cTaille">
+<option>XS</option><option>S</option><option>M</option>
+<option>L</option><option>XL</option><option>36</option>
+<option>38</option><option>40</option><option>42</option>
+<option>44</option><option>Unique</option>
+</select>
+<label>Quantité</label><input id="cQte" type="number" value="1" min="1">
+<button class="action" onclick="creerCommande()">Valider la commande</button>
+</div>
+<h3>Suivi des commandes</h3>
+<div id="listeCommandes"></div>
+</section>
+
 <section id="sav">
 <h2>Service après-vente</h2>
-<div class="panel">
-<input id="savCustomer" placeholder="Nom du client">
-<input id="savReason" placeholder="Motif du retour">
-<button class="action" onclick="addSav()">Créer un dossier SAV</button>
+<div class="card">
+<h3>Créer un dossier</h3>
+<label>Nom du client</label><input id="sClient">
+<label>Numéro de commande</label><input id="sCommande">
+<label>Motif</label>
+<select id="sMotif">
+<option>Article trop petit</option><option>Article trop grand</option>
+<option>Article défectueux</option><option>Erreur de commande</option>
+<option>Colis non reçu</option><option>Demande de remboursement</option>
+<option>Autre</option>
+</select>
+<button class="action" onclick="creerSAV()">Ouvrir le dossier SAV</button>
 </div>
-<div id="savList"></div>
+<div id="listeSAV"></div>
 </section>
-<section id="team">
+
+<section id="rh">
 <h2>Ressources humaines</h2>
-<div class="panel">
-<input id="employee" placeholder="Nom du candidat">
-<select id="job">
+<div class="card">
+<h3>Recrutement</h3>
+<label>Nom du candidat</label><input id="rNom">
+<label>Poste</label>
+<select id="rPoste">
+<option>Responsable boutique</option>
 <option>Préparateur de commandes</option>
 <option>Service client</option>
-<option>Responsable boutique</option>
+<option>Responsable SAV</option>
 <option>Community manager</option>
+<option>Gestionnaire des stocks</option>
+<option>Responsable marketing</option>
+<option>Directeur commercial</option>
 </select>
-<button class="action" onclick="hire()">Recruter</button>
+<button class="action" onclick="embaucher()">Embaucher</button>
 </div>
-<div id="teamList"></div>
+<h3>Équipe actuelle</h3>
+<div id="listeRH"></div>
 </section>
-<section id="finance">
-<h2>Finances</h2>
-<div class="stats">
-<div class="stat">Ventes<h2>128 460 €</h2></div>
-<div class="stat">Dépenses<h2>61 200 €</h2></div>
-</div>
-<div class="panel">
-<h3>Résultat estimé</h3>
-<h2>67 260 €</h2>
-</div>
-</section>
-</main>
-<script>
-function openTab(id,button){
-document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-}
-const catalog=[
-["Pantalon NOÉ","49,90 €","👖"],
-["Maille CÉLESTE","59,90 €","🧶"],
-["Blazer SOREN","89,90 €","🧥"],
-["Top LINA","29,90 €","👚"],
-["Jean MILO","54,90 €","👖"],
-["Robe ALBA","69,90 €","👗"],
-["Sac ÉCLAT","39,90 €","👜"],
-["Chemise NAYA","44,90 €","👔"],
-["Jupe MAÉ","42,90 €","👗"],
-["Veste ROMY","99,90 €","🧥"],
-["Pull EDEN","64,90 €","🧶"],
-["Ceinture ORA","24,90 €","✨"]
-];
-let orders=[],sav=[],team=["Thomas Mercier","Camille Laurent","Nora Haddad","Mehdi Laurent","Jade Martin"];
-function displayProducts(){
-document.getElementById('products').innerHTML=catalog.map(p=>`
+
+<section id="marketing">
+<h2>Marketing & Communication</h2>
 <div class="card">
-<div class="photo">${p[2]}</div>
-<h3>${p[0]}</h3>
-<p class="price">${p[1]}</p>
-<p class="small">Tailles XS · S · M · L · XL</p>
-<button class="action" onclick="alert('Article ajouté au panier de démonstration')">Voir l'article</button>
-</div>`).join('');
+<h3>Créer une campagne</h3>
+<label>Nom de la campagne</label><input id="mkNom" placeholder="Collection hiver">
+<label>Budget (€)</label><input id="mkBudget" type="number">
+<label>Canal</label>
+<select id="mkCanal"><option>Instagram</option><option>TikTok</option><option>Influenceurs</option><option>Publicité en ligne</option><option>Email</option></select>
+<button class="action" onclick="creerCampagne()">Lancer la campagne</button>
+</div>
+<h3>Campagnes en cours et passées</h3>
+<div id="listeMarketing"></div>
+</section>
+
+<section id="stocks">
+<h2>Gestion des stocks</h2>
+<div class="grid">
+<div class="card">Références<div class="metric" id="stockRefs">0</div></div>
+<div class="card">Unités disponibles<div class="metric" id="stockTotal">0</div></div>
+<div class="card">Alertes stock<div class="metric" id="stockAlertes">0</div></div>
+</div>
+<div id="listeStocks"></div>
+</section>
+
+<section id="finances">
+<h2>Finances & Comptabilité</h2>
+<div class="grid">
+<div class="card">Chiffre d'affaires<div class="metric" id="fCA">0 €</div></div>
+<div class="card">Dépenses<div class="metric" id="fDep">0 €</div></div>
+<div class="card">Trésorerie<div class="metric" id="fTres">0 €</div></div>
+</div>
+<div class="card">
+<h3>Enregistrer une dépense</h3>
+<label>Motif</label><input id="dMotif">
+<label>Montant (€)</label><input id="dMontant" type="number">
+<button class="action" onclick="ajouterDepense()">Enregistrer</button>
+</div>
+<div id="historiqueDepenses"></div>
+</section>
+
+<section id="parametres">
+<h2>Paramètres ALYNOH</h2>
+<div class="card">
+<h3>Entreprise</h3>
+<label>Nom de l'entreprise</label><input value="ALYNOH" disabled>
+<label>Identité</label><input value="FASHION • STYLE • COLLECTION" disabled>
+<p class="muted">Les données de cette version sont conservées sur cet appareil.</p>
+<button class="action" onclick="exporter()">Exporter les données</button>
+<button class="light" onclick="importer()">Importer des données</button>
+<input type="file" id="fichierImport" accept=".json" hidden onchange="chargerImport(event)">
+</div>
+<div class="card">
+<h3>Réinitialisation</h3>
+<button class="light" onclick="reinitialiser()">Réinitialiser la partie</button>
+</div>
+</section>
+
+</main>
+
+<script>
+const lire=(k,d)=>{
+try{return JSON.parse(localStorage.getItem("ALYNOH_"+k))??d}
+catch{return d}
+};
+
+let produits=lire("produits",[]);
+let commandes=lire("commandes",[]);
+let sav=lire("sav",[]);
+let equipe=lire("equipe",[
+{nom:"Thomas Mercier",poste:"Préparateur de commandes"},
+{nom:"Camille Laurent",poste:"Responsable boutique"}
+]);
+let campagnes=lire("campagnes",[]);
+let depenses=lire("depenses",[]);
+let chiffre=lire("chiffre",0);
+
+const noms=["LUNA","CÉLESTE","SOREN","NOÉ","EDEN","MILA","AMBRE","LOU","NORA","JADE","MAYA","ELSA","LÉON","MILAN","SACHA","ROMY","ALMA","ELIO","NINA","LÉNA"];
+const categories=["Robes","Hauts","Pantalons","Jeans","Vestes","Manteaux","Jupes","Maille","Accessoires","Chaussures"];
+const prixBase=[49,29,55,59,79,99,39,45,25,65];
+
+if(produits.length===0){
+for(let i=0;i<1000;i++){
+let cat=categories[i%categories.length];
+produits.push({
+id:i+1,
+nom:cat.slice(0,-1)+" "+noms[i%noms.length]+(Math.floor(i/noms.length)+1),
+cat:cat,
+prix:prixBase[i%prixBase.length]+(i%4)*5,
+stock:10+(i*7%50)
+});
 }
-function addOrder(){
-let c=document.getElementById('customer').value;
-let a=document.getElementById('article').value;
-if(!c||!a)return alert('Remplis les deux champs.');
-orders.push({c,a});
-renderOrders();
-document.getElementById('customer').value='';
-document.getElementById('article').value='';
+sauver();
 }
-function renderOrders(){
-document.getElementById('orderList').innerHTML=orders.map((o,i)=>`
-<div class="panel"><b>AL-${92188+i}</b><p>${o.c}</p><p>${o.a}</p><span>À préparer</span></div>`).join('');
-document.getElementById('totalOrders').textContent=3248+orders.length;
+
+function sauver(){
+let data={produits,commandes,sav,equipe,campagnes,depenses,chiffre};
+for(let k in data)localStorage.setItem("ALYNOH_"+k,JSON.stringify(data[k]));
 }
-function addSav(){
-let c=document.getElementById('savCustomer').value;
-let r=document.getElementById('savReason').value;
-if(!c||!r)return alert('Remplis les deux champs.');
-sav.push({c,r});
-document.getElementById('savList').innerHTML=sav.map((s,i)=>`
-<div class="panel"><b>SAV-${301+i}</b><p>${s.c}</p><p>${s.r}</p><button class="action" onclick="this.parentElement.remove()">Clôturer</button></div>`).join('');
+
+function euro(n){
+return Number(n).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
 }
-function hire(){
-let n=document.getElementById('employee').value;
-let j=document.getElementById('job').value;
-if(!n)return alert('Entre un nom.');
-team.push(n+' — '+j);
-document.getElementById('teamList').innerHTML=team.map(t=>'<div class="panel">'+t+'</div>').join('');
-document.getElementById('totalTeam').textContent=team.length;
-document.getElementById('employee').value='';
+
+function ouvrir(id,btn){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+actualiser();
+window.scrollTo(0,0);
 }
-displayProducts();
+
+function ajouterProduit(){
+let nom=document.getElementById("pNom").value.trim();
+let prix=Number(document.getElementById("pPrix").value);
+let stock=Number(document.getElementById("pStock").value);
+if(!nom||prix<=0||!Number.isInteger(stock)||stock<0)return alert("Informations incorrectes.");
+produits.unshift({id:Date.now(),nom,cat:document.getElementById("pCat").value,prix,stock});
+sauver();actualiser();
+document.getElementById("pNom").value="";
+document.getElementById("pPrix").value="";
+document.getElementById("pStock").value="";
+}
+
+function afficherProduits(){
+let recherche=document.getElementById("recherche").value.toLowerCase();
+let filtre=document.getElementById("filtre").value;
+let liste=produits.filter(p=>
+p.nom.toLowerCase().includes(recherche)&&(!filtre||p.cat===filtre)
+);
+document.getElementById("catalogue").innerHTML=liste.map(p=>`
+<div class="product">
+<div style="height:150px;background:#e9e7e2;display:grid;place-items:center;letter-spacing:5px;font-size:27px">ALYNOH</div>
+<div class="product-info">
+<strong>${echapper(p.nom)}</strong>
+<p class="muted">${echapper(p.cat)}</p>
+<strong>${euro(p.prix)}</strong>
+<p class="muted">Stock : ${p.stock}</p>
+<button class="light" onclick="modifierStock(${p.id})">Modifier stock</button>
+<button class="light" onclick="supprimerProduit(${p.id})">Supprimer</button>
+</div></div>`).join("")||'<div class="empty">Aucun produit trouvé.</div>';
+}
+
+function echapper(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function modifierStock(id){
+let p=produits.find(x=>x.id===id);
+let n=prompt("Nouveau stock",p.stock);
+if(n===null||n.trim()===""||!Number.isInteger(Number(n))||Number(n)<0)return;
+p.stock=Number(n);sauver();actualiser();
+}
+
+function supprimerProduit(id){
+if(!confirm("Supprimer cette référence ?"))return;
+produits=produits.filter(p=>p.id!==id);sauver();actualiser();
+}
+
+function creerCommande(){
+let client=document.getElementById("cClient").value.trim();
+let p=produits.find(x=>x.id===Number(document.getElementById("cProduit").value));
+let q=Number(document.getElementById("cQte").value);
+if(!client||!p||!Number.isInteger(q)||q<1)return alert("Informations incorrectes.");
+if(p.stock<q)return alert("Stock insuffisant.");
+let c={
+id:Date.now(),client,produit:p.nom,produitId:p.id,
+taille:document.getElementById("cTaille").value,
+quantite:q,prix:p.prix*q,statut:"À préparer"
+};
+p.stock-=q;commandes.unshift(c);
+sauver();actualiser();
+document.getElementById("cClient").value="";
+alert("Commande enregistrée.");
+}
+
+function statutCommande(id,statut){
+let c=commandes.find(x=>x.id===id);
+if(!c)return;
+if(statut==="Expédiée"&&c.statut!=="Expédiée"){
+if(c.statut==="Annulée")return alert("Commande annulée.");
+chiffre+=c.prix;
+}
+if(statut==="Annulée"&&c.statut!=="Annulée"){
+let p=produits.find(x=>x.id===c.produitId);
+if(p)p.stock+=c.quantite;
+if(c.statut==="Expédiée")chiffre-=c.prix;
+}
+c.statut=statut;sauver();actualiser();
+}
+
+function creerSAV(){
+let client=document.getElementById("sClient").value.trim();
+if(!client)return alert("Nom du client obligatoire.");
+sav.unshift({id:Date.now(),client,commande:document.getElementById("sCommande").value,motif:document.getElementById("sMotif").value,statut:"En attente"});
+sauver();actualiser();
+document.getElementById("sClient").value="";
+document.getElementById("sCommande").value="";
+}
+
+function statutSAV(id,statut){
+let s=sav.find(x=>x.id===id);
+if(s)s.statut=statut;
+sauver();actualiser();
+}
+
+function embaucher(){
+let nom=document.getElementById("rNom").value.trim();
+if(!nom)return alert("Nom obligatoire.");
+equipe.push({nom,poste:document.getElementById("rPoste").value});
+sauver();actualiser();
+document.getElementById("rNom").value="";
+}
+
+function retirer(i){
+if(!confirm("Confirmer le départ de cet employé ?"))return;
+equipe.splice(i,1);sauver();actualiser();
+}
+
+function creerCampagne(){
+let nom=document.getElementById("mkNom").value.trim();
+let budget=Number(document.getElementById("mkBudget").value);
+if(!nom||budget<0)return alert("Informations incorrectes.");
+campagnes.unshift({id:Date.now(),nom,budget,canal:document.getElementById("mkCanal").value,statut:"Planifiée"});
+sauver();actualiser();
+document.getElementById("mkNom").value="";
+document.getElementById("mkBudget").value="";
+}
+
+function campagneStatut(id,statut){
+let c=campagnes.find(x=>x.id===id);
+if(c)c.statut=statut;
+sauver();actualiser();
+}
+
+function ajouterDepense(){
+let motif=document.getElementById("dMotif").value.trim();
+let montant=Number(document.getElementById("dMontant").value);
+if(!motif||montant<=0)return alert("Montant ou motif incorrect.");
+depenses.unshift({motif,montant,date:new Date().toLocaleDateString("fr-FR")});
+sauver();actualiser();
+document.getElementById("dMotif").value="";
+document.getElementById("dMontant").value="";
+}
+
+function exporter(){
+let data={produits,commandes,sav,equipe,campagnes,depenses,chiffre};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;a.download="ALYNOH-sauvegarde.json";a.click();
+URL.revokeObjectURL(url);
+}
+
+function importer(){
+document.getElementById("fichierImport").click();
+}
+
+function chargerImport(event){
+let file=event.target.files[0];
+if(!file)return;
+let reader=new FileReader();
+reader.onload=()=>{
+try{
+let d=JSON.parse(reader.result);
+if(!Array.isArray(d.produits)||!Array.isArray(d.commandes))throw Error();
+produits=d.produits;commandes=d.commandes;
+sav=d.sav||[];equipe=d.equipe||[];
+campagnes=d.campagnes||[];depenses=d.depenses||[];
+chiffre=Number(d.chiffre)||0;
+sauver();actualiser();alert("Sauvegarde importée !");
+}catch{alert("Fichier invalide.");}
+};
+reader.readAsText(file);
+}
+
+function reinitialiser(){
+if(!confirm("Attention : toutes les données seront supprimées. Continuer ?"))return;
+localStorage.clear();
+location.reload();
+}
+
+function actualiser(){
+let clients=new Set(commandes.map(c=>c.client)).size;
+let totalDep=depenses.reduce((a,d)=>a+d.montant,0);
+let totalStock=produits.reduce((a,p)=>a+p.stock,0);
+let alertes=produits.filter(p=>p.stock<5).length;
+const set=(id,v)=>document.getElementById(id).textContent=v;
+
+set("mCA",euro(chiffre));set("mCmd",commandes.length);
+set("mProd",produits.length);set("mRH",equipe.length);
+set("mClients",clients);set("mTresorerie",euro(chiffre-totalDep));
+set("fCA",euro(chiffre));set("fDep",euro(totalDep));
+set("fTres",euro(chiffre-totalDep));
+set("stockRefs",produits.length);set("stockTotal",totalStock);
+set("stockAlertes",alertes);
+
+document.getElementById("activite").textContent=
+commandes.length+" commandes • "+sav.length+" dossiers SAV • "+equipe.length+" employés.";
+
+document.getElementById("cProduit").innerHTML=produits.map(p=>
+`<option value="${p.id}">${echapper(p.nom)} — ${euro(p.prix)} — Stock ${p.stock}</option>`
+).join("");
+
+document.getElementById("listeCommandes").innerHTML=commandes.map(c=>`
+<div class="card">
+<div class="row"><strong>${echapper(c.client)}</strong><span class="badge">${c.statut}</span></div>
+<p>${echapper(c.produit)} • Taille ${c.taille} • Quantité ${c.quantite}</p>
+<strong>${euro(c.prix)}</strong>
+<p><small>Commande #${c.id}</small></p>
+<button class="action" onclick="statutCommande(${c.id},'En préparation')">Préparer</button>
+<button class="action" onclick="statutCommande(${c.id},'Expédiée')">Expédier</button>
+<button class="light" onclick="statutCommande(${c.id},'Annulée')">Annuler</button>
+</div>`).join("")||'<div class="empty">Aucune commande.</div>';
+
+document.getElementById("listeSAV").innerHTML=sav.map(s=>`
+<div class="card"><strong>${echapper(s.client)}</strong>
+<p>${echapper(s.motif)} • Commande : ${echapper(s.commande||"Non renseignée")}</p>
+<p class="muted">${s.statut}</p>
+<button class="action" onclick="statutSAV(${s.id},'Accepté')">Accepter</button>
+<button class="light" onclick="statutSAV(${s.id},'Refusé')">Refuser</button>
+<button class="light" onclick="statutSAV(${s.id},'Terminé')">Terminer</button>
+</div>`).join("")||'<div class="empty">Aucun dossier SAV.</div>';
+
+document.getElementById("listeRH").innerHTML=equipe.map((e,i)=>`
+<div class="card row"><div><strong>${echapper(e.nom)}</strong><p class="muted">${echapper(e.poste)}</p></div>
+<button class="light" onclick="retirer(${i})">Retirer</button></div>`).join("")||'<div class="empty">Aucun employé.</div>';
+
+document.getElementById("listeMarketing").innerHTML=campagnes.map(c=>`
+<div class="card"><strong>${echapper(c.nom)}</strong>
+<p>${c.canal} • Budget ${euro(c.budget)}</p>
+<p class="muted">${c.statut}</p>
+<button class="action" onclick="campagneStatut(${c.id},'En cours')">Lancer</button>
+<button class="light" onclick="campagneStatut(${c.id},'Terminée')">Terminer</button>
+</div>`).join("")||'<div class="empty">Aucune campagne.</div>';
+
+document.getElementById("listeStocks").innerHTML=produits.filter(p=>p.stock<5).map(p=>`
+<div class="card row"><strong>${echapper(p.nom)}</strong>
+<span class="badge">Stock faible : ${p.stock}</span>
+<button class="light" onclick="modifierStock(${p.id})">Réapprovisionner</button>
+</div>`).join("")||'<div class="empty">Aucune alerte de stock.</div>';
+
+document.getElementById("historiqueDepenses").innerHTML=depenses.map(d=>`
+<div class="card row"><span>${echapper(d.motif)}<br><small>${d.date}</small></span><strong>${euro(d.montant)}</strong></div>`).join("")||'<div class="empty">Aucune dépense.</div>';
+
+if(document.getElementById("boutique").classList.contains("active"))afficherProduits();
+}
+
+actualiser();
 </script>
 </body>
 </html>
