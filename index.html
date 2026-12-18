@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALYNOH | Fashion Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f3;color:#171717;font-family:Arial,sans-serif}
+header{background:#171717;color:white;padding:25px;text-align:center}
+header h1{letter-spacing:9px;font-size:30px;margin:0}
+header p{font-size:10px;letter-spacing:3px}
+nav{display:flex;overflow:auto;background:white;position:sticky;top:0;padding:12px;gap:8px}
+nav button{border:0;background:#eee;padding:12px;border-radius:20px;white-space:nowrap}
+nav button.active{background:#171717;color:white}
+main{padding:18px;max-width:1100px;margin:auto}
+section{display:none}
+section.active{display:block}
+h2{font-size:24px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;border-radius:12px;overflow:hidden;padding-bottom:12px}
+.photo{height:170px;background:linear-gradient(135deg,#ded6ca,#a99b8c);display:grid;place-items:center;font-size:55px}
+.card h3,.card p{margin:10px}
+.price{font-weight:bold}
+button{cursor:pointer}
+.action{background:#171717;color:white;border:0;border-radius:8px;padding:12px}
+.panel{background:white;border-radius:12px;padding:15px;margin:12px 0}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:7px 0}
+.stat{background:white;padding:15px;border-radius:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{color:#777;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>ALYNOH</h1>
+<p>FASHION • STYLE • COLLECTION</p>
+</header>
+<nav>
+<button class="active" onclick="openTab('home',this)">Accueil</button>
+<button onclick="openTab('shop',this)">Boutique</button>
+<button onclick="openTab('orders',this)">Commandes</button>
+<button onclick="openTab('sav',this)">SAV</button>
+<button onclick="openTab('team',this)">Équipe</button>
+<button onclick="openTab('finance',this)">Finances</button>
+</nav>
+<main>
+<section id="home" class="active">
+<h2>Bienvenue chez ALYNOH.</h2>
+<p class="small">Tableau de direction de ta boutique.</p>
+<div class="stats">
+<div class="stat">Commandes<strong><h2 id="totalOrders">3248</h2></strong></div>
+<div class="stat">Chiffre d'affaires<strong><h2>128 460 €</h2></strong></div>
+<div class="stat">Produits<strong><h2 id="totalProducts">12</h2></strong></div>
+<div class="stat">Employés<strong><h2 id="totalTeam">5</h2></strong></div>
+</div>
+<div class="panel">
+<h3>Actualités de la boutique</h3>
+<p>Nouvelle collection disponible.</p>
+<p>Prochain live TikTok : 22 décembre.</p>
+<p>Partenariats créateurs en cours.</p>
+</div>
+</section>
+<section id="shop">
+<h2>Notre collection</h2>
+<div class="cards" id="products"></div>
+</section>
+<section id="orders">
+<h2>Commandes clients</h2>
+<div class="panel">
+<input id="customer" placeholder="Nom du client">
+<input id="article" placeholder="Articles commandés">
+<button class="action" onclick="addOrder()">Créer une commande</button>
+</div>
+<div id="orderList"></div>
+</section>
+<section id="sav">
+<h2>Service après-vente</h2>
+<div class="panel">
+<input id="savCustomer" placeholder="Nom du client">
+<input id="savReason" placeholder="Motif du retour">
+<button class="action" onclick="addSav()">Créer un dossier SAV</button>
+</div>
+<div id="savList"></div>
+</section>
+<section id="team">
+<h2>Ressources humaines</h2>
+<div class="panel">
+<input id="employee" placeholder="Nom du candidat">
+<select id="job">
+<option>Préparateur de commandes</option>
+<option>Service client</option>
+<option>Responsable boutique</option>
+<option>Community manager</option>
+</select>
+<button class="action" onclick="hire()">Recruter</button>
+</div>
+<div id="teamList"></div>
+</section>
+<section id="finance">
+<h2>Finances</h2>
+<div class="stats">
+<div class="stat">Ventes<h2>128 460 €</h2></div>
+<div class="stat">Dépenses<h2>61 200 €</h2></div>
+</div>
+<div class="panel">
+<h3>Résultat estimé</h3>
+<h2>67 260 €</h2>
+</div>
+</section>
+</main>
+<script>
+function openTab(id,button){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+const catalog=[
+["Pantalon NOÉ","49,90 €","👖"],
+["Maille CÉLESTE","59,90 €","🧶"],
+["Blazer SOREN","89,90 €","🧥"],
+["Top LINA","29,90 €","👚"],
+["Jean MILO","54,90 €","👖"],
+["Robe ALBA","69,90 €","👗"],
+["Sac ÉCLAT","39,90 €","👜"],
+["Chemise NAYA","44,90 €","👔"],
+["Jupe MAÉ","42,90 €","👗"],
+["Veste ROMY","99,90 €","🧥"],
+["Pull EDEN","64,90 €","🧶"],
+["Ceinture ORA","24,90 €","✨"]
+];
+let orders=[],sav=[],team=["Thomas Mercier","Camille Laurent","Nora Haddad","Mehdi Laurent","Jade Martin"];
+function displayProducts(){
+document.getElementById('products').innerHTML=catalog.map(p=>`
+<div class="card">
+<div class="photo">${p[2]}</div>
+<h3>${p[0]}</h3>
+<p class="price">${p[1]}</p>
+<p class="small">Tailles XS · S · M · L · XL</p>
+<button class="action" onclick="alert('Article ajouté au panier de démonstration')">Voir l'article</button>
+</div>`).join('');
+}
+function addOrder(){
+let c=document.getElementById('customer').value;
+let a=document.getElementById('article').value;
+if(!c||!a)return alert('Remplis les deux champs.');
+orders.push({c,a});
+renderOrders();
+document.getElementById('customer').value='';
+document.getElementById('article').value='';
+}
+function renderOrders(){
+document.getElementById('orderList').innerHTML=orders.map((o,i)=>`
+<div class="panel"><b>AL-${92188+i}</b><p>${o.c}</p><p>${o.a}</p><span>À préparer</span></div>`).join('');
+document.getElementById('totalOrders').textContent=3248+orders.length;
+}
+function addSav(){
+let c=document.getElementById('savCustomer').value;
+let r=document.getElementById('savReason').value;
+if(!c||!r)return alert('Remplis les deux champs.');
+sav.push({c,r});
+document.getElementById('savList').innerHTML=sav.map((s,i)=>`
+<div class="panel"><b>SAV-${301+i}</b><p>${s.c}</p><p>${s.r}</p><button class="action" onclick="this.parentElement.remove()">Clôturer</button></div>`).join('');
+}
+function hire(){
+let n=document.getElementById('employee').value;
+let j=document.getElementById('job').value;
+if(!n)return alert('Entre un nom.');
+team.push(n+' — '+j);
+document.getElementById('teamList').innerHTML=team.map(t=>'<div class="panel">'+t+'</div>').join('');
+document.getElementById('totalTeam').textContent=team.length;
+document.getElementById('employee').value='';
+}
+displayProducts();
+</script>
+</body>
+</html>
